@@ -1,11 +1,707 @@
----
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+const services = [
+  { icon: "fa-house", title: "Residential Locksmith", desc: "Secure your home with professional lock installation, repair, rekeying and replacement solutions.", tag: "HOME SECURITY" },
+  { icon: "fa-car", title: "Automotive Locksmith", desc: "Vehicle lockout assistance, replacement keys and professional automotive lock solutions.", tag: "CAR KEY SERVICES" },
+  { icon: "fa-building", title: "Commercial Locksmith", desc: "Protect your workplace with master key systems, access control and commercial-grade locks.", tag: "BUSINESS SECURITY" },
+  { icon: "fa-key", title: "Emergency Lockouts", desc: "Locked out of your home, office or vehicle? Contact our team for assistance.", tag: "LOCKOUT HELP" },
+  { icon: "fa-lock", title: "Lock Installation", desc: "Upgrade your property with professionally installed modern locking systems.", tag: "INSTALLATION" },
+  { icon: "fa-shield-halved", title: "Security Upgrades", desc: "Improve your property's protection with practical security improvements.", tag: "ADVANCED SECURITY" }
+];
+
+const faqs = [
+  { q: "What locksmith services do you offer?", a: "We provide residential, commercial and automotive locksmith services, including lock installation, repairs, rekeying and lockout assistance." },
+  { q: "Can you help if I am locked out?", a: "Yes. Contact our team and tell us your location and situation so we can discuss the available assistance." },
+  { q: "Can I get my existing locks rekeyed?", a: "Yes. Rekeying changes the internal configuration of a compatible lock so previous keys no longer operate it." },
+  { q: "Do you provide commercial security solutions?", a: "Yes. We can help businesses with commercial locks, master key systems and other security upgrades." },
+  { q: "How can I request a locksmith service?", a: "You can contact us by phone or through our contact details to explain the service you need." },
+  { q: "How much does a locksmith service cost?", a: "Pricing depends on the type of service, lock and location. Contact us with your requirements for a quote." }
+];
+
+const gallery = [
+  { src: "photo-1558008258-3256797b43f3", alt: "Modern secure entrance" },
+  { src: "photo-1501183638710-841dd1904471", alt: "Modern residential exterior" },
+  { src: "photo-1558618666-fcd25c85cd64", alt: "Professional locksmith equipment" },
+  { src: "photo-1511818966892-d7d671e672a2", alt: "Modern commercial architecture" },
+  { src: "photo-1519608487953-e999c86e7455", alt: "Modern property exterior" },
+  { src: "photo-1486406146926-c627a92ad1ab", alt: "Commercial building exterior" }
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Professional residential, commercial and automotive locksmith solutions. Contact our team for lock installation, repairs and security upgrades." />
+  <meta name="theme-color" content="#10151c" />
+  <title>Locksmith Co. | Professional Locksmith & Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <span>PROFESSIONAL LOCKSMITH & SECURITY SOLUTIONS</span>
+  <span>YOUR SECURITY IS OUR PRIORITY</span>
+</div>
+
+<header class="header">
+  <a href="#home" class="logo">
+    <span class="logo-mark"><b>K</b><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+    <span>LOCKSMITH<span class="gold"> CO.</span><small>SECURITY & SOLUTIONS</small></span>
+  </a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a href="#contact" class="header-btn">GET A QUOTE <span>↗</span></a>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-image"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="eyebrow"><span></span> SECURITY YOU CAN COUNT ON</div>
+    <h1>PROTECT WHAT<br />MATTERS <span>MOST.</span></h1>
+    <p>Reliable locksmith solutions for your home, business and vehicle. Professional service starts with the right security.</p>
+
+    <div class="hero-buttons">
+      <a href="#contact" class="primary-btn">REQUEST A SERVICE <span>↗</span></a>
+      <a href="#services" class="text-btn">EXPLORE OUR SERVICES <span>↗</span></a>
+    </div>
+
+    <div class="hero-bottom-info">
+      <div class="round-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+      <div><strong>SECURITY COMES FIRST</strong><small>Professional solutions for every lock and key.</small></div>
+    </div>
+  </div>
+
+  <div class="hero-side">01 / SECURITY SOLUTIONS</div>
+  <div class="hero-caption">PROTECTING THE THINGS THAT MATTER.</div>
+</section>
+
+<section class="trust-strip">
+  <div><i class="fa-solid fa-house" aria-hidden="true"></i><span>RESIDENTIAL SECURITY</span></div>
+  <div><i class="fa-solid fa-building" aria-hidden="true"></i><span>COMMERCIAL SOLUTIONS</span></div>
+  <div><i class="fa-solid fa-car" aria-hidden="true"></i><span>AUTOMOTIVE SERVICES</span></div>
+  <div><i class="fa-solid fa-key" aria-hidden="true"></i><span>LOCK & KEY EXPERTISE</span></div>
+</section>
+
+<section class="services section light" id="services">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow dark-eye"><span></span> OUR EXPERTISE</div>
+      <h2>COMPLETE SECURITY.<br /><span>ONE TRUSTED TEAM.</span></h2>
+    </div>
+    <p>From everyday lock repairs to complete security upgrades, explore our professional locksmith solutions.</p>
+  </div>
+
+  <div class="service-grid">
+    {services.map((service, i) => (
+      <article class="service-card">
+        <div class="service-top">
+          <span class="service-icon"><i class={`fa-solid ${service.icon}`} aria-hidden="true"></i></span>
+          <span class="service-number">0{i + 1}</span>
+        </div>
+        <span class="service-tag">{service.tag}</span>
+        <h3>{service.title}</h3>
+        <p>{service.desc}</p>
+        <a href="#contact">EXPLORE SERVICE <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="about section" id="about">
+  <div class="about-visual">
+    <img src="https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=1100&q=85" alt="Modern property entrance and security" loading="lazy"/>
+    <div class="image-stamp"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>SECURITY<br/>FIRST</span></div>
+  </div>
+  <div class="about-content">
+    <div class="eyebrow"><span></span> WHO WE ARE</div>
+    <h2>MORE THAN LOCKS.<br /><span>PEACE OF MIND.</span></h2>
+    <p>Your property deserves more than a basic lock. We focus on practical security solutions, professional workmanship and a customer-first approach.</p>
+    <div class="about-points">
+      <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>Professional locksmith solutions</span></div>
+      <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>Residential and commercial expertise</span></div>
+      <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>Clear communication and support</span></div>
+      <div><i class="fa-solid fa-check" aria-hidden="true"></i><span>Security solutions built around your needs</span></div>
+    </div>
+    <a href="#contact" class="primary-btn">DISCUSS YOUR SECURITY <span>↗</span></a>
+  </div>
+</section>
+
+<section class="why section light">
+  <div class="why-intro">
+    <div>
+      <div class="eyebrow dark-eye"><span></span> THE DIFFERENCE</div>
+      <h2>SECURITY THAT<br/><span>FEELS PERSONAL.</span></h2>
+    </div>
+    <p>Choosing a locksmith is about more than fixing a lock. It is about feeling confident that your property, people and belongings are protected. We keep the process clear, practical and focused on what you actually need.</p>
+  </div>
+  <div class="why-layout">
+    <div class="why-grid">
+      <article><div class="why-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div><h3>Security Comes First</h3><p>Recommendations shaped around your property's needs, not a one-size-fits-all solution.</p></article>
+      <article><div class="why-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div><h3>Careful Workmanship</h3><p>Thoughtful attention to locks, keys and the details that help keep them working.</p></article>
+      <article><div class="why-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></div><h3>No Unclear Steps</h3><p>Understand the available options and what happens next before arranging a service.</p></article>
+      <article><div class="why-icon"><i class="fa-solid fa-house-lock" aria-hidden="true"></i></div><h3>Solutions That Fit</h3><p>Residential, commercial and automotive support tailored to the situation.</p></article>
+    </div>
+    <div class="why-photo">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=90" alt="Beautifully secured modern home entrance" loading="lazy" />
+      <div class="why-photo-shade"></div>
+      <div class="why-photo-caption"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>BUILT AROUND YOUR SECURITY.<br/><strong>BACKED BY A CUSTOMER-FIRST APPROACH.</strong></span></div>
+      <div class="why-photo-tag">THE LOCKSMITH CO. STANDARD</div>
+    </div>
+  </div>
+</section>
+
+<section class="process section">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow"><span></span> SIMPLE PROCESS</div>
+      <h2>HELP IS JUST<br/><span>THREE STEPS AWAY.</span></h2>
+    </div>
+    <p>Getting the right locksmith service shouldn't be complicated. Here's how to get started.</p>
+  </div>
+  <div class="process-grid">
+    <article><span>01</span><div class="process-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div><h3>Get In Touch</h3><p>Contact our team and explain your locksmith requirements.</p></article>
+    <article><span>02</span><div class="process-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div><h3>Discuss Your Needs</h3><p>Share your location and service requirements to discuss the next steps.</p></article>
+    <article><span>03</span><div class="process-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div><h3>Get Your Solution</h3><p>Arrange the appropriate locksmith service for your situation.</p></article>
+  </div>
+</section>
+
+<section class="gallery section light" id="gallery">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow dark-eye"><span></span> OUR VISUAL WORLD</div>
+      <h2>SECURITY IN<br/><span>EVERY DETAIL.</span></h2>
+    </div>
+    <p>A visual look at the details, spaces and security solutions that help protect what matters most.</p>
+  </div>
+  <div class="gallery-grid">
+    {gallery.map((item, i) => (
+      <div class={`gallery-item gallery-${i + 1}`}>
+        <img src={`https://images.unsplash.com/${item.src}?auto=format&fit=crop&w=900&q=85`} alt={item.alt} loading="lazy"/>
+        <div class="gallery-overlay"><span>LOCKSMITH CO.</span><strong>{item.alt}</strong></div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section class="testimonial section" id="reviews">
+  <div class="center-heading">
+    <div class="eyebrow"><span></span> CUSTOMER EXPERIENCE</div>
+    <h2>TRUST BUILT ON<br/><span>GOOD SERVICE.</span></h2>
+    <p>Great customer experiences begin with clear communication and dependable work.</p>
+  </div>
+  <div class="review-grid">
+    <article>
+      <div class="stars">★★★★★</div>
+      <blockquote>"The team took the time to understand what I needed and explained the available options clearly."</blockquote>
+      <div class="review-person"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&h=120&q=85" alt="Demo customer portrait" loading="lazy"/><div><strong>Customer Story 01</strong><small>Residential Service</small></div></div>
+    </article>
+    <article>
+      <div class="stars">★★★★★</div>
+      <blockquote>"A straightforward experience from the first enquiry. The service requirements were explained professionally."</blockquote>
+      <div class="review-person"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=85" alt="Demo customer portrait" loading="lazy"/><div><strong>Customer Story 02</strong><small>Lock & Key Service</small></div></div>
+    </article>
+    <article>
+      <div class="stars">★★★★★</div>
+      <blockquote>"I appreciated the clear communication and the attention given to my property's security needs."</blockquote>
+      <div class="review-person"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=120&h=120&q=85" alt="Demo customer portrait" loading="lazy"/><div><strong>Customer Story 03</strong><small>Security Upgrade</small></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="faq section light" id="faq">
+  <div class="faq-intro">
+    <div class="eyebrow dark-eye"><span></span> GOT QUESTIONS?</div>
+    <h2>ANSWERS TO<br/><span>YOUR QUESTIONS.</span></h2>
+    <p>Find useful information about our locksmith services and how to get in touch.</p>
+    <a href="#contact" class="primary-btn">ASK US DIRECTLY <span>↗</span></a>
+  </div>
+  <div class="faq-list">
+    {faqs.map((faq, i) => (
+      <details class="faq-item" open={i === 0}>
+        <summary><span>{faq.q}</span><span class="faq-plus">+</span></summary>
+        <p>{faq.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<section class="areas section">
+  <div class="areas-copy">
+    <div class="eyebrow"><span></span> WHERE WE WORK</div>
+    <h2>LOCAL SERVICE.<br/><span>PROFESSIONAL CARE.</span></h2>
+    <p>Looking for locksmith assistance in your area? Contact our team to check service availability at your location.</p>
+    <a href="#contact" class="text-btn">CHECK YOUR AREA <span>↗</span></a>
+  </div>
+  <div class="areas-visual areas-photo">
+    <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1200&q=90" alt="Houston-style downtown city skyline" loading="lazy" />
+    <div class="areas-photo-overlay"></div>
+    <div class="areas-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><small>PROUDLY SERVING</small><strong>HOUSTON, TEXAS</strong></div></div>
+    <span>YOUR LOCAL SECURITY PARTNER</span>
+  </div>
+</section>
+
+<section class="final-cta" id="contact">
+  <div class="cta-decoration">K</div>
+  <div class="cta-content">
+    <div class="eyebrow"><span></span> LET'S SECURE WHAT MATTERS</div>
+    <h2>NEED A LOCKSMITH?<br/><span>WE'RE HERE TO HELP.</span></h2>
+    <p>Tell us what you need. Get in touch with our team to discuss the right locksmith solution.</p>
+    <div class="cta-buttons">
+      <a href="mailto:info@houstonlocksmith.example" class="primary-btn">CONTACT OUR TEAM <span>↗</span></a>
+      <a href="#services" class="text-btn">EXPLORE SERVICES</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="#home" class="logo"><span class="logo-mark"><b>K</b><i class="fa-solid fa-lock" aria-hidden="true"></i></span><span>LOCKSMITH<span class="gold"> CO.</span><small>SECURITY & SOLUTIONS</small></span></a>
+      <p>Professional locksmith and security solutions for residential, commercial and automotive needs.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+        <a href="#" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+        <a href="#" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>QUICK LINKS</h3>
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Our Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Testimonials</a>
+      <a href="#faq">FAQs</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>OUR SERVICES</h3>
+      <a href="#services">Residential Locksmith</a>
+      <a href="#services">Automotive Locksmith</a>
+      <a href="#services">Commercial Locksmith</a>
+      <a href="#services">Emergency Lockouts</a>
+      <a href="#services">Lock Installation</a>
+      <a href="#services">Security Upgrades</a>
+    </div>
+
+    <div class="footer-column footer-contact">
+      <h3>GET IN TOUCH</h3>
+      <a href="tel:+17135550142"><i class="fa-solid fa-phone" aria-hidden="true"></i> +1 (713) 555-0142</a>
+      <a href="mailto:info@houstonlocksmith.example"><i class="fa-solid fa-envelope" aria-hidden="true"></i> info@houstonlocksmith.example</a>
+      <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Houston, Texas</span>
+      <a href="#contact" class="footer-cta">REQUEST A QUOTE ↗</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 LOCKSMITH CO. ALL RIGHTS RESERVED.</span>
+    <span>PROTECT WHAT MATTERS MOST.</span>
+    <a href="#home">BACK TO TOP ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
+
+<style>
+:root {
+  --bg:#10151c;
+  --dark:#ffffff;
+  --gold:#d6ad65;
+  --gold-dark:#a77e43;
+  --cream:#f5f2eb;
+  --muted:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:white}
+a{text-decoration:none;color:inherit}
+i.fa-solid{display:inline-block;line-height:1}
+.logo-mark{position:relative}
+.logo-mark b{font:800 25px Manrope,sans-serif;line-height:1}
+.logo-mark i{position:absolute;font-size:12px;right:4px;bottom:4px;background:var(--bg);padding:2px;color:var(--gold)}
+
+.topbar{padding:11px 7%;background:#090e14;display:flex;justify-content:space-between;color:#aeb3ba;font-size:9px;letter-spacing:2px}
+.header{height:90px;padding:0 7%;display:flex;justify-content:space-between;align-items:center;background:#141b23;border-bottom:1px solid #ffffff12;position:relative;z-index:5}
+.logo{display:flex;align-items:center;gap:12px;font-family:Manrope,sans-serif;font-size:18px;font-weight:800;letter-spacing:1px}
+.logo-mark{width:43px;height:43px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:24px}
+.logo small{display:block;font-size:8px;letter-spacing:3px;color:#aeb2b9;margin-top:4px}
+.gold{color:var(--gold)}
+nav{display:flex;gap:25px}
+nav a{font-size:11px;color:#c6c9cd;transition:.3s}
+nav a:hover{color:var(--gold)}
+.header-btn,.primary-btn{background:var(--gold);color:#12171d;padding:16px 22px;font-size:10px;font-weight:800;letter-spacing:1px;display:inline-flex;align-items:center;gap:25px;transition:.3s}
+ .header-btn:hover,.primary-btn:hover{background:var(--gold-dark);color:#fff;transform:translateY(-3px)}
+.header-btn span,.primary-btn span{color:inherit}
+.footer-column .footer-cta:hover{background:var(--gold-dark);color:#fff}
+.text-btn:hover{color:var(--gold);border-color:var(--gold)}
+
+.hero{min-height:660px;position:relative;display:flex;align-items:center;padding:85px 10%;overflow:hidden}
+.hero-image{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1900&q=90') center/cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,#10151c 0%,#10151ceF 30%,#10151c9c 65%,#10151c20 100%)}
+.hero-content{position:relative;z-index:1;max-width:650px}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:9px;letter-spacing:2.5px;color:var(--gold);font-weight:700;margin-bottom:25px}
+.eyebrow>span{height:1px;width:28px;background:var(--gold)}
+.hero h1,.section h2,.final-cta h2{font-family:Manrope,sans-serif;font-size:clamp(48px,6vw,78px);line-height:1.08;letter-spacing:-3px;font-weight:800}
+.hero h1 span,.section h2 span,.final-cta h2 span{color:var(--gold)}
+.hero-content>p{max-width:440px;color:#c4c8ce;line-height:1.9;font-size:14px;margin:25px 0 30px}
+.hero-buttons,.cta-buttons{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.text-btn{font-size:10px;font-weight:800;letter-spacing:1px;border-bottom:1px solid var(--gold);padding-bottom:9px}
+.hero-bottom-info{display:flex;align-items:center;gap:15px;margin-top:65px}
+.round-icon{width:43px;height:43px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold)}.round-icon i{font-size:18px}
+.hero-bottom-info strong,.hero-bottom-info small{display:block;font-size:10px;letter-spacing:1px}
+.hero-bottom-info small{font-size:10px;color:#aeb3ba;letter-spacing:0;margin-top:5px}
+.hero-side{position:absolute;right:5%;top:30%;writing-mode:vertical-rl;font-size:9px;letter-spacing:3px;color:#e2e2e2}
+.hero-caption{position:absolute;right:7%;bottom:28px;font-size:9px;letter-spacing:3px;color:#c9c9c9}
+.trust-strip{background:var(--gold);color:#171b21;display:grid;grid-template-columns:repeat(4,1fr);padding:27px 7%;gap:20px}
+.trust-strip div{display:flex;align-items:center;gap:13px;border-right:1px solid #171b2133;padding:0 15px}
+.trust-strip div:last-child{border:0}
+.trust-strip i{font-size:23px}
+.trust-strip span{font-size:9px;font-weight:800;letter-spacing:1px}
+.section{padding:105px 9%}
+.light{background:var(--cream);color:#151a20}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
+.dark-eye{color:var(--gold-dark)}
+.section-heading h2,.center-heading h2,.faq h2,.areas h2{font-size:clamp(36px,4.2vw,55px);letter-spacing:-2px}
+.section-heading>p{max-width:350px;color:#74787e;line-height:1.9;font-size:13px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.service-card{background:white;padding:30px;border:1px solid #e9e5dc;position:relative;transition:.35s;min-height:310px}
+.service-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px #00000012;border-color:var(--gold)}
+.service-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.service-icon{width:52px;height:52px;background:#f4eee2;color:#a77e43;display:grid;place-items:center}
+.service-icon i{font-size:25px}
+.service-number{font-size:12px;color:#aaa}
+.service-tag{font-size:8px;letter-spacing:1.5px;color:#a77e43;font-weight:800}
+.service-card h3{font:800 18px Manrope,sans-serif;margin:12px 0}
+.service-card p{font-size:11px;line-height:1.9;color:#767a80;min-height:63px}
+.service-card>a{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ece9e2;margin-top:22px;padding-top:17px;color:#99733e;font-size:9px;font-weight:800;letter-spacing:1px}
+.service-card>a svg{width:17px}
+.about{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:85px}
+.about-visual{height:550px;position:relative}
+.about-visual img{width:100%;height:100%;object-fit:cover}
+.image-stamp{position:absolute;bottom:25px;right:-20px;background:var(--gold);color:#151a20;width:110px;height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:2px;text-align:center}.image-stamp i{font-size:24px}
+.about-content>p,.areas-copy>p{color:#afb4bb;line-height:2;font-size:13px;margin:22px 0}
+.about-points{display:grid;gap:17px;margin:28px 0}
+.about-points div{display:flex;gap:12px;align-items:center;font-size:12px;color:#d5d7db}
+.about-points i{width:19px;color:var(--gold)}
+.center-heading{text-align:center;max-width:700px;margin:0 auto 50px}
+.center-heading .eyebrow{justify-content:center}
+.center-heading h2{font-size:clamp(34px,4vw,50px)}
+.center-heading p{font-size:13px;line-height:1.8;color:#85898e;margin-top:16px}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.why-grid article{padding:30px 23px;background:white;border:1px solid #e9e5dc;position:relative;transition:.3s}
+.why-grid article:hover{transform:translateY(-6px);border-color:var(--gold)}
+.why-grid article>span{position:absolute;right:20px;top:20px;color:#aaa;font-size:11px}
+ .why-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch}
+.why-grid article{min-height:220px}
+.why-icon{width:54px;height:54px;background:#f4eee2;color:#a77e43;display:grid;place-items:center;margin:18px 0 16px;border:1px solid #eadfc9}
+.why-icon i{font-size:23px}
+.why-photo{position:relative;min-height:100%;overflow:hidden;background:#ddd}
+.why-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.why-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#10151cbd,transparent 65%)}
+.why-photo-caption{position:absolute;z-index:1;bottom:24px;left:24px;display:flex;align-items:center;gap:12px;color:#fff;font-size:9px;letter-spacing:1.5px;line-height:1.7}
+.why-photo-caption i{width:42px;height:42px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:17px;border-radius:50%}
+
+.why-grid h3{font:800 15px Manrope,sans-serif;margin-bottom:12px}
+.why-grid p{font-size:11px;line-height:1.8;color:#777}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.process-grid article{position:relative;padding:30px;border:1px solid #ffffff20;background:#ffffff05}
+.process-grid article>span{position:absolute;right:20px;top:20px;font-size:11px;color:var(--gold)}
+.process-icon{width:55px;height:55px;background:#d6ad6518;color:var(--gold);display:grid;place-items:center;margin-bottom:25px}.process-icon i{font-size:22px}
+.process-grid h3{font:700 18px Manrope,sans-serif;margin-bottom:12px}
+.process-grid p{font-size:12px;line-height:1.9;color:#aeb4bc}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:230px;gap:15px}
+.gallery-item{position:relative;overflow:hidden;background:#ddd}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(transparent,#000a);display:flex;flex-direction:column;justify-content:end;padding:23px;color:white}
+.gallery-overlay span{font-size:8px;letter-spacing:2px;color:var(--gold)}
+.gallery-overlay strong{font:700 15px Manrope,sans-serif;margin-top:7px}
+.gallery-2{grid-row:span 2}
+.testimonial{background:#141b23}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review-grid article{background:#1c2530;padding:30px;border:1px solid #ffffff15}
+.stars{color:var(--gold);letter-spacing:4px;font-size:13px}
+.review-grid blockquote{font-size:13px;line-height:1.9;color:#d0d4da;margin:23px 0 28px}
+.review-person{display:flex;gap:12px;align-items:center;border-top:1px solid #ffffff20;padding-top:20px}
+.review-person>img{width:44px;height:44px;display:block;object-fit:cover;border-radius:50%;border:2px solid #d6ad6580}
+.review-person strong,.review-person small{display:block;font-size:11px}
+.review-person small{font-size:9px;color:#9ca3ab;margin-top:5px}
+.review-note{text-align:center;color:#9da4ad;font-size:10px;margin-top:22px}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:85px}
+.faq-intro>p{font-size:13px;color:#777;line-height:1.9;margin:22px 0 30px}
+.faq-list{display:grid;gap:10px}
+.faq-item{background:white;border:1px solid #e7e2d9;padding:21px 23px}
+.faq-item summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;list-style:none;font-size:13px;font-weight:700}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-plus{font-size:22px;color:#a77e43;transition:.3s}
+.faq-item[open] .faq-plus{transform:rotate(45deg)}
+.faq-item p{font-size:12px;line-height:1.9;color:#777;margin-top:16px;padding-right:25px}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.areas-copy>p{max-width:450px}
+.areas-visual{height:290px;background:radial-gradient(circle,#263444,#151c25 70%);display:grid;place-items:center;position:relative}
+.area-circle{width:100px;height:100px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);box-shadow:0 0 0 25px #d6ad6510,0 0 0 50px #d6ad6508}
+.area-circle svg{width:37px;height:37px}
+.areas-visual>span{position:absolute;bottom:25px;font-size:9px;letter-spacing:2px;color:#c5c9ce}
+.final-cta{padding:100px 9%;position:relative;overflow:hidden;background:linear-gradient(110deg,#1b2530,#10151c)}
+.cta-content{position:relative;z-index:1}
+.final-cta h2{font-size:clamp(43px,6vw,72px)}
+.final-cta p{font-size:13px;color:#b2bac2;max-width:440px;line-height:1.9;margin:22px 0 30px}
+.cta-decoration{position:absolute;right:10%;top:-130px;font:800 430px Manrope,sans-serif;color:#ffffff06}
+.footer{background:#090e14;padding:70px 9% 0}
+.footer-main{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1.3fr;gap:45px;padding-bottom:60px}
+.footer-brand>p{font-size:11px;line-height:1.9;color:#929ba5;max-width:260px;margin:22px 0}
+.social-links{display:flex;gap:10px}
+.social-links a{width:34px;height:34px;border:1px solid #ffffff30;display:grid;place-items:center;color:var(--gold);font-size:11px;transition:.3s}
+.social-links a:hover{background:var(--gold);color:#10151c}
+.footer-column{display:flex;flex-direction:column;gap:17px}
+.footer-column h3{font-size:10px;letter-spacing:2px;color:var(--gold);margin-bottom:8px}
+.footer-column>a,.footer-column>span{font-size:11px;color:#a6adb5;display:flex;align-items:center;gap:10px;transition:.3s}
+.footer-column>a:hover{color:var(--gold)}
+.footer-contact i{width:17px;color:var(--gold)}
+.footer-column .footer-cta{margin-top:12px;background:var(--gold);color:#10151c;padding:14px;font-size:9px;font-weight:800;justify-content:center}
+.footer-bottom{border-top:1px solid #ffffff1c;padding:23px 0;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#838c96;font-size:9px;letter-spacing:1px}
+.footer-bottom a{color:var(--gold)}
+@media(max-width:1000px){
+ nav{gap:13px}
+ nav a{font-size:10px}
+ .service-grid{grid-template-columns:repeat(2,1fr)}
+ .why-grid{grid-template-columns:repeat(2,1fr)}
+ .footer-main{grid-template-columns:repeat(2,1fr)}
+ .about{gap:45px}
+ .why-layout{grid-template-columns:1fr}
+ .why-photo{min-height:300px}
+}
+@media(max-width:680px){
+ .topbar{justify-content:center;font-size:8px}
+ .topbar span:last-child{display:none}
+ .header{height:auto;padding:17px 5%;flex-wrap:wrap;gap:16px}
+ .logo{font-size:15px}
+ .logo-mark{width:36px;height:36px}
+ nav{order:3;width:100%;justify-content:space-between;gap:6px}
+ nav a{font-size:9px}
+ .header-btn{padding:12px;font-size:8px}
+ .hero{min-height:610px;padding:75px 7%}
+ .hero-overlay{background:linear-gradient(90deg,#10151cf5,#10151cbb)}
+ .hero h1{font-size:48px;letter-spacing:-2px}
+ .hero-content>p{font-size:12px}
+ .hero-side{display:none}
+ .hero-caption{font-size:7px}
+ .trust-strip{grid-template-columns:repeat(2,1fr);padding:25px 5%;gap:22px 5px}
+ .trust-strip div{padding:0 5px}
+ .trust-strip span{font-size:8px}
+ .section{padding:75px 6%}
+ .section-heading{display:block}
+ .section-heading>p{margin-top:18px}
+ .service-grid,.process-grid,.review-grid{grid-template-columns:1fr}
+ .service-card{min-height:275px}
+ .about,.faq,.areas{grid-template-columns:1fr;gap:45px}
+ .why-layout{grid-template-columns:1fr}
+ .why-photo{min-height:280px}
+ .about-visual{height:360px}
+ .image-stamp{right:0;width:90px;height:90px}
+ .why-grid{grid-template-columns:1fr 1fr}
+ .why-grid article{padding:20px 15px}
+ .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;gap:9px}
+ .gallery-overlay{padding:12px}
+ .gallery-overlay strong{font-size:11px}
+ .gallery-2{grid-row:span 2}
+ .final-cta{padding:75px 6%}
+ .final-cta h2{font-size:42px;letter-spacing:-2px}
+ .cta-decoration{font-size:220px;right:-10%;top:20px}
+ .footer{padding:55px 6% 0}
+ .footer-main{grid-template-columns:1fr 1fr;gap:35px 20px}
+ .footer-brand{grid-column:span 2}
+ .footer-bottom{font-size:8px}
+}
+@media(max-width:380px){
+ .why-grid{grid-template-columns:1fr}
+ .hero h1{font-size:40px}
+ .header-btn{font-size:7px;padding:10px}
+}
+
+/* Refined Difference section */
+.why-intro{display:grid;grid-template-columns:1fr .8fr;gap:70px;align-items:end;margin-bottom:42px}
+.why-intro h2{font-size:clamp(38px,4.5vw,58px);letter-spacing:-2.5px;line-height:1.04}
+.why-intro>p{max-width:490px;color:#73777d;font-size:13px;line-height:2;margin-bottom:5px}
+.why-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:stretch}
+.why-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.why-grid article{padding:27px 25px;background:#fff;border:1px solid #e9e5dc;position:relative;min-height:235px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.why-grid article:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 35px #161b220d}
+.why-icon{width:52px;height:52px;background:#f4eee2;color:#a77e43;display:grid;place-items:center;margin:0 0 19px;border:1px solid #eadfc9}
+.why-icon i{font-size:21px}
+.why-kicker{display:block;color:#a77e43;font-size:8px;letter-spacing:1.2px;font-weight:800;margin-bottom:9px}
+.why-grid h3{font:800 16px Manrope,sans-serif;margin-bottom:9px;color:#171c22}
+.why-grid p{font-size:11px;line-height:1.85;color:#777}
+.why-photo{position:relative;min-height:100%;overflow:hidden;background:#202a35;isolation:isolate}
+.why-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .7s}
+.why-photo:hover img{transform:scale(1.04)}
+.why-photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,#10151c08 35%,#10151cd9 100%);z-index:1}
+.why-photo-caption{position:absolute;z-index:2;bottom:30px;left:28px;right:24px;display:flex;align-items:center;gap:14px;color:#fff;font-size:9px;letter-spacing:1.3px;line-height:1.8}
+.why-photo-caption>i{width:48px;height:48px;flex:0 0 48px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:18px}
+.why-photo-caption strong{font-size:10px;color:#fff}
+.why-photo-tag{position:absolute;z-index:2;top:22px;left:22px;padding:11px 14px;background:#10151cbd;color:#f3d59e;font-size:8px;letter-spacing:1.8px}
+/* Editorial gallery mosaic */
+.gallery-grid{display:grid;grid-template-columns:1.15fr .85fr 1fr 1fr;grid-template-rows:230px 230px;gap:14px}
+.gallery-item{position:relative;overflow:hidden;background:#d7d2c8;isolation:isolate}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s,filter .5s;filter:saturate(.82)}
+.gallery-item:hover img{transform:scale(1.065);filter:saturate(1.08)}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(180deg,#10151c00 25%,#10151cd9 100%);display:flex;flex-direction:column;justify-content:end;padding:22px;color:white;transition:background .3s}
+.gallery-overlay span{font-size:8px;letter-spacing:2px;color:var(--gold)}
+.gallery-overlay strong{font:700 14px Manrope,sans-serif;margin-top:7px}
+.gallery-1{grid-column:span 2;grid-row:span 2}
+.gallery-2{grid-column:auto;grid-row:auto}
+.gallery-3{grid-column:auto;grid-row:auto}
+.gallery-4{grid-column:auto;grid-row:auto}
+.gallery-5{grid-column:auto;grid-row:auto}
+.gallery-6{grid-column:span 2;grid-row:auto}
+/* Houston service-area image */
+.areas-photo{height:340px;min-height:340px;position:relative;overflow:hidden;background:#1a2430}
+.areas-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75)}
+.areas-photo-overlay{position:absolute;inset:0;background:linear-gradient(90deg,#10151c85,#10151c20 70%),linear-gradient(0deg,#10151c9c,transparent 65%)}
+.areas-location{position:absolute;z-index:2;left:28px;top:28px;display:flex;align-items:center;gap:13px;color:#fff}
+.areas-location>i{width:45px;height:45px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;border-radius:50%;font-size:18px}
+.areas-location small,.areas-location strong{display:block}
+.areas-location small{font-size:8px;letter-spacing:2px;color:#e5d1ae;margin-bottom:5px}
+.areas-location strong{font:800 17px Manrope,sans-serif;letter-spacing:1px}
+.areas-photo>span{z-index:2;left:28px;bottom:25px}
+
+
+@media(max-width:1000px){
+ .why-intro{grid-template-columns:1fr;gap:15px}
+ .why-layout{grid-template-columns:1fr}
+ .why-photo{min-height:420px}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:220px 180px 180px}
+ .gallery-1{grid-column:span 2;grid-row:auto}
+ .gallery-6{grid-column:span 2}
+}
+@media(max-width:680px){
+ .why-intro{gap:12px}
+ .why-grid{grid-template-columns:1fr 1fr}
+ .why-grid article{padding:20px 16px;min-height:220px}
+ .why-photo{min-height:330px}
+ .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:230px 155px 155px 155px;gap:9px}
+ .gallery-1{grid-column:span 2;grid-row:auto}
+ .gallery-2,.gallery-3,.gallery-4,.gallery-5{grid-column:auto;grid-row:auto}
+ .gallery-6{grid-column:span 2}
+ .gallery-overlay{padding:13px}
+ .gallery-overlay strong{font-size:11px}
+ .areas-photo{height:280px;min-height:280px}
+ .areas-location{left:18px;top:18px}
+ .areas-photo>span{left:18px;bottom:18px}
+}
+
+</style>
+
+
+<style>
+/* THE DIFFERENCE — clean cards without the numbered kicker labels */
+.why-grid article > span,
+.why-kicker { display: none !important; }
+.why-grid article { padding: 30px 26px; }
+.why-icon { margin-top: 0; }
+
+/* WHERE WE WORK — consistent dark overlay at 60% opacity */
+.areas-photo-overlay {
+  background: rgba(16, 21, 28, .6) !important;
+  opacity: 1;
+}
+.areas-photo > img { filter: saturate(.8); }
+
+/* Gallery — six evenly sized image tiles with readable text */
+.gallery-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, 255px) !important;
+  grid-auto-rows: 255px;
+  gap: 16px !important;
+  align-items: stretch;
+}
+.gallery-item {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: auto;
+  position: relative;
+  overflow: hidden;
+  background: #171c22;
+}
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.gallery-overlay {
+  z-index: 2;
+  justify-content: flex-end;
+  min-height: 42%;
+  padding: 22px;
+  background: linear-gradient(180deg, rgba(16,21,28,0) 0%, rgba(16,21,28,.25) 30%, rgba(16,21,28,.88) 100%) !important;
+}
+.gallery-overlay span {
+  display: block;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  margin-bottom: 5px;
+}
+.gallery-overlay strong {
+  display: block;
+  color: #fff;
+  font: 700 15px/1.4 Manrope, sans-serif;
+  text-shadow: 0 1px 8px rgba(0,0,0,.45);
+}
+.gallery-1,.gallery-2,.gallery-3,.gallery-4,.gallery-5,.gallery-6 {
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+
+/* Footer social icons */
+.social-links a {
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+}
+.social-links a i { display: block; }
+.social-links a:hover { background: var(--gold); color: #10151c; }
+
+@media (max-width: 1000px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(3, 220px) !important;
+  }
+}
+@media (max-width: 680px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(3, 175px) !important;
+    gap: 10px !important;
+  }
+  .gallery-overlay { padding: 13px; }
+  .gallery-overlay strong { font-size: 12px; }
+}
+</style>
